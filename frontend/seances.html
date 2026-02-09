@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Gestion des Séances - My Cinema</title>
+    <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+    <header>
+        <h1>My Cinema</h1>
+        <p>Gestion des séances</p>
+    </header>
+
+    <nav>
+        <a href="index.html">Accueil</a>
+        <a href="films.html">Films</a>
+        <a href="salles.html">Salles</a>
+        <a href="seances.html" class="active">Séances</a>
+    </nav>
+
+    <main class="container">
+        <div id="message-container"></div>
+
+        <div class="section-header">
+            <h2>Liste des séances</h2>
+            <button class="btn" onclick="openCreateModal()">+ Ajouter une séance</button>
+        </div>
+
+        <div id="screenings-list" class="items-grid">
+            <div class="loading">Chargement des séances</div>
+        </div>
+    </main>
+
+    <div id="screening-modal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2 id="modal-title">Ajouter une séance</h2>
+                <button class="close-btn" onclick="closeModal()">&times;</button>
+            </div>
+            
+            <form id="screening-form">
+                <input type="hidden" id="screening-id">
+                
+                <div class="form-group">
+                    <label for="movie_id">Film *</label>
+                    <select id="movie_id" required>
+                        <option value="">Choisir un film</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label for="room_id">Salle *</label>
+                    <select id="room_id" required>
+                        <option value="">Choisir une salle</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label for="start_time">Date et heure de début *</label>
+                    <input type="datetime-local" id="start_time" required>
+                </div>
+
+                <div class="message message-info">
+                    Le système vérifiera automatiquement qu'il n'y a pas de conflit d'horaire avec d'autres séances dans la même salle.
+                </div>
+
+                <div class="item-actions">
+                    <button type="submit" class="btn">Enregistrer</button>
+                    <button type="button" class="btn btn-danger" onclick="closeModal()">Annuler</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <script src="js/api.js"></script>
+    <script src="js/seances.js"></script>
+</body>
+</html>

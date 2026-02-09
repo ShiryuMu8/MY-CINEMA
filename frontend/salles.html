@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Gestion des Salles - My Cinema</title>
+    <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+    <header>
+        <h1>My Cinema</h1>
+        <p>Gestion des salles</p>
+    </header>
+
+    <nav>
+        <a href="index.html">Accueil</a>
+        <a href="films.html">Films</a>
+        <a href="salles.html" class="active">Salles</a>
+        <a href="seances.html">Séances</a>
+    </nav>
+
+    <main class="container">
+        <div id="message-container"></div>
+
+        <div class="section-header">
+            <h2>Liste des salles</h2>
+            <div style="display: flex; gap: 1rem;">
+                <label style="display: flex; align-items: center; gap: 0.5rem;">
+                    <input type="checkbox" id="show-inactive" onchange="loadRooms()">
+                    Afficher les salles inactives
+                </label>
+                <button class="btn" onclick="openCreateModal()">+ Ajouter une salle</button>
+            </div>
+        </div>
+
+        <div id="rooms-list" class="items-grid">
+            <div class="loading">Chargement des salles</div>
+        </div>
+    </main>
+
+    <div id="room-modal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2 id="modal-title">Ajouter une salle</h2>
+                <button class="close-btn" onclick="closeModal()">&times;</button>
+            </div>
+            
+            <form id="room-form">
+                <input type="hidden" id="room-id">
+                
+                <div class="form-group">
+                    <label for="name">Nom / Numéro *</label>
+                    <input type="text" id="name" placeholder="Salle 1" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="capacity">Capacité (nombre de places) *</label>
+                    <input type="number" id="capacity" min="1" placeholder="150" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="type">Type de salle</label>
+                    <select id="type">
+                        <option value="">Choisir un type</option>
+                        <option value="Standard">Standard</option>
+                        <option value="3D">3D</option>
+                        <option value="IMAX">IMAX</option>
+                        <option value="Dolby Atmos">Dolby Atmos</option>
+                        <option value="4DX">4DX</option>
+                    </select>
+                </div>
+
+                <div class="item-actions">
+                    <button type="submit" class="btn">Enregistrer</button>
+                    <button type="button" class="btn btn-danger" onclick="closeModal()">Annuler</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <script src="js/api.js"></script>
+    <script src="js/salles.js"></script>
+</body>
+</html>

@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Cinema - Administration</title>
+    <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+    <header>
+        <h1>My Cinema</h1>
+        <p>Interface d'administration</p>
+    </header>
+
+    <nav>
+        <a href="index.html" class="active">Accueil</a>
+        <a href="films.html">Films</a>
+        <a href="salles.html">Salles</a>
+        <a href="seances.html">Séances</a>
+    </nav>
+
+    <main class="container">
+        <div class="welcome-section">
+            <h2>Bienvenue sur My Cinema</h2>
+            <p>Gérez facilement votre cinéma : films, salles et séances.</p>
+        </div>
+
+        <div class="stats-grid">
+            <div class="stat-card">
+                <h3>Films</h3>
+                <p class="stat-number" id="total-movies">-</p>
+                <a href="films.html" class="btn-link">Gérer les films →</a>
+            </div>
+
+            <div class="stat-card">
+                <h3>Salles</h3>
+                <p class="stat-number" id="total-rooms">-</p>
+                <a href="salles.html" class="btn-link">Gérer les salles →</a>
+            </div>
+
+            <div class="stat-card">
+                <h3>Séances</h3>
+                <p class="stat-number" id="total-screenings">-</p>
+                <a href="seances.html" class="btn-link">Gérer les séances →</a>
+            </div>
+        </div>
+    </main>
+
+    <script src="js/api.js"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', async function() {
+            try {
+                const movies = await getAllMovies();
+                document.getElementById('total-movies').textContent = movies.length;
+
+                const rooms = await getAllRooms();
+                document.getElementById('total-rooms').textContent = rooms.length;
+
+                const screenings = await getAllScreenings();
+                document.getElementById('total-screenings').textContent = screenings.length;
+            } catch (error) {
+                console.error('Erreur lors du chargement des statistiques:', error);
+            }
+        });
+    </script>
+</body>
+</html>

@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Gestion des Films - My Cinema</title>
+    <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+    <header>
+        <h1>My Cinema</h1>
+        <p>Gestion des films</p>
+    </header>
+
+    <nav>
+        <a href="index.html">Accueil</a>
+        <a href="films.html" class="active">Films</a>
+        <a href="salles.html">Salles</a>
+        <a href="seances.html">Séances</a>
+    </nav>
+
+    <main class="container">
+        <div id="message-container"></div>
+
+        <div class="section-header">
+            <h2>Liste des films</h2>
+            <button class="btn" onclick="openCreateModal()">+ Ajouter un film</button>
+        </div>
+
+        <div id="movies-list" class="items-grid">
+            <div class="loading">Chargement des films</div>
+        </div>
+
+        <div id="pagination" class="pagination"></div>
+    </main>
+
+    <div id="movie-modal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2 id="modal-title">Ajouter un film</h2>
+                <button class="close-btn" onclick="closeModal()">&times;</button>
+            </div>
+            
+            <form id="movie-form">
+                <input type="hidden" id="movie-id">
+                
+                <div class="form-group">
+                    <label for="title">Titre *</label>
+                    <input type="text" id="title" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="description">Description</label>
+                    <textarea id="description"></textarea>
+                </div>
+
+                <div class="form-group">
+                    <label for="duration">Durée (minutes) *</label>
+                    <input type="number" id="duration" min="1" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="release_year">Année de sortie *</label>
+                    <input type="number" id="release_year" min="1800" max="2100" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="genre">Genre</label>
+                    <input type="text" id="genre">
+                </div>
+
+                <div class="form-group">
+                    <label for="director">Réalisateur</label>
+                    <input type="text" id="director">
+                </div>
+
+                <div class="item-actions">
+                    <button type="submit" class="btn">Enregistrer</button>
+                    <button type="button" class="btn btn-danger" onclick="closeModal()">Annuler</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <script src="js/api.js"></script>
+    <script src="js/films.js"></script>
+</body>
+</html>
